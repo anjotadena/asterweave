@@ -33,3 +33,11 @@ Use the testing pyramid appropriate to the repository, not fixed percentages:
 7. final combined run after merges or generated changes.
 
 Record exact commands, exit status, counts, duration when useful, report paths, environment, and justified skipped categories.
+
+## Prove a change once
+
+- Run the broad regression suite once, on the final head. Do not repeat a check whose result the change could not alter.
+- After a contained fix, rerun only the tests that cover the changed files. A migration, schema or snapshot change, or shared contract change reruns the broad suite.
+- After incorporating upstream changes, rerun the broad suite only when the incoming commits overlap the change (same files, migrations or snapshots, shared contracts); otherwise build and rerun the targeted tests.
+- Known load-sensitive tests: when the repository records a test as a known flake and it is the only failure, in a module the change does not touch, rerun that test class up to three times and record the reruns. A failure in or near the changed code is always real. Keep the known-flake list in the repository (adapter or project rules) and treat each entry as a defect to fix, not a permanent exemption.
+- Do not overlap two changes on the same module area, schema snapshot or migration chain; the second one pays for a rebase and regenerated migrations.
