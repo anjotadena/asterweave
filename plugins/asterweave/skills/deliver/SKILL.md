@@ -52,6 +52,17 @@ For each node, run `enter <node>`, complete its contract, record evidence, then 
 - Record each gate step's duration, and copy test result files before the gate deletes them. Report durations against the previous run, and profile the slowest step before changing anything.
 - A test that fails only under load is fixed (a realistic timeout, less work), not rerun forever.
 
+## Clean up
+
+Run this once every item of the delivery is merged, or the user ends the run. Do not run it while a gate, builder or reviewer is still working.
+
+1. Note what the run creates as it goes: worktrees, local branches, scratch databases, containers, temporary folders, scheduled prompts and background jobs.
+2. Take a read-only inventory first (`node "${CLAUDE_SKILL_DIR}/../../scripts/worktree.mjs" list`, `docker ps -a`, the test server's database list) and compare it with that note.
+3. Remove without asking only what this run created and you can prove is finished: a worktree with no uncommitted change whose head is the head of a merged PR (a squash merge leaves the branch looking unmerged, so check the PR), with no process or session using it; a scratch database or stopped container the run itself started; its own scheduled prompts. Remove worktrees without `--force`. Copy anything worth keeping (plans, ledgers, evidence) out first.
+4. Ask before touching anything else: whatever the run did not create or cannot be shown to have created, uncommitted or unmerged work, paused runs, other projects' containers, any data volume, and any branch deletion.
+5. When a hook or permission blocks a removal, do not work around it. Give the user the exact commands.
+6. Report what was removed, what was kept and why, and the commands left for the user.
+
 ## Termination
 
-Finish only when all nodes pass, every acceptance criterion maps to evidence, required tests pass, no unresolved Critical/High finding remains, required CI checks conclude successfully, outstanding review comments are addressed or replied to, the PR reference exists, and the work item (when one exists) reflects the final state. If budgets are exhausted, pause with a concise blocker and a recommended human decision. Never weaken a gate to claim completion.
+Finish only when all nodes pass, every acceptance criterion maps to evidence, required tests pass, no unresolved Critical/High finding remains, required CI checks conclude successfully, outstanding review comments are addressed or replied to, the PR reference exists, and the work item (when one exists) reflects the final state. Then clean up as above. If budgets are exhausted, pause with a concise blocker and a recommended human decision. Never weaken a gate to claim completion.
