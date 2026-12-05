@@ -36,6 +36,7 @@ Record exact commands, exit status, counts, duration when useful, report paths, 
 
 ## Prove a change once
 
+- While implementing, run focused checks. When the repository provides a focused test command or change-to-test map, use it; it guides selection and never replaces the broad suite.
 - Run the broad regression suite once, on the final head. Do not repeat a check whose result the change could not alter.
 - After a contained fix, rerun only the tests that cover the changed files. A migration, schema or snapshot change, or shared contract change reruns the broad suite.
 - After incorporating upstream changes, rerun the broad suite only when the incoming commits overlap the change (same files, migrations or snapshots, shared contracts); otherwise build and rerun the targeted tests.
