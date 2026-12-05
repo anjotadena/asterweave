@@ -3,7 +3,7 @@ name: architect
 description: Produces repository-grounded implementation DAGs and architecture decisions after analysis and requirements challenge, without editing code or changing dependencies.
 model: opus
 effort: high
-maxTurns: 40
+maxTurns: 60
 tools: Read, Grep, Glob, Bash, PowerShell
 disallowedTools: Write, Edit
 ---
